@@ -21,7 +21,7 @@ export default async function About() {
                     </div>
                 </div>
                 <div class="about-image glass">
-                    <div class="placeholder-large"></div>
+                    <img src="/assets/images/hair_wavy.jpg" alt="Salon Transformation" class="about-img">
                 </div>
             </div>
         </div>
@@ -33,12 +33,12 @@ export default async function About() {
         .about-hero h1 { font-size: 3.5rem; color: var(--primary-gold); margin-bottom: 2rem; }
         .lead { font-size: 1.2rem; color: var(--text-main); line-height: 1.8; }
         
-        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-        .mv-card { margin-bottom: 3rem; }
-        .mv-card h2 { color: var(--primary-gold-light); margin-bottom: 1rem; }
-        .mv-card p { font-size: 1.1rem; color: var(--text-muted); }
-        
-        .placeholder-large { height: 500px; background: linear-gradient(135deg, #1a1a1a, #2a2a2a); border-radius: 8px; }
+        .about-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
 
         @media (max-width: 768px) {
             .about-grid { grid-template-columns: 1fr; }

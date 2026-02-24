@@ -7,7 +7,6 @@ export default async function Home() {
         <section class="hero-section">
             <div class="hero-overlay"></div>
             <div class="section-container hero-content">
-                <img src="/assets/logo.png" alt="Glow Paradise Salon Logo" class="hero-logo">
                 <h1 class="brand-font">Glow Paradise Salon</h1>
                 <h2>Professional Beauty Services</h2>
                 <p>Experience personalised beauty care in a calm and welcoming space. Every service is delivered with precision, attention to detail, and professionalism.</p>
@@ -27,8 +26,7 @@ export default async function Home() {
                     <a href="/about" class="cta-button secondary" data-link>Learn More</a>
                 </div>
                 <div class="preview-image glass">
-                    <!-- Image placeholder -->
-                    <div class="image-mockup"></div>
+                    <img src="/assets/images/braids_blonde.jpg" alt="Featured Work" class="preview-img">
                 </div>
             </div>
         </section>
@@ -112,20 +110,6 @@ export default async function Home() {
             background-position: center;
         }
 
-        .hero-logo {
-            height: 180px;
-            width: auto;
-            margin-bottom: 2rem;
-            filter: drop-shadow(0 0 20px rgba(255, 0, 255, 0.4));
-            animation: float 6s ease-in-out infinite;
-            mix-blend-mode: screen; /* Removes black background */
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
-        }
-
         .hero-content h1 {
             font-size: 5rem;
             background: linear-gradient(to right, var(--primary-neon), var(--accent-neon));
@@ -170,13 +154,11 @@ export default async function Home() {
             align-items: center;
         }
 
-        .image-mockup {
-            height: 400px;
-            background: linear-gradient(45deg, #0a0a0a, #1a1a1a);
+        .preview-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             border-radius: 8px;
-            border: 1px solid var(--glass-border);
-            position: relative;
-            overflow: hidden;
         }
 
         .image-mockup::before {

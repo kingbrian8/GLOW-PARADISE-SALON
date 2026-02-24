@@ -3,11 +3,21 @@ export default async function Gallery() {
     container.className = 'gallery-page section-container fade-in';
 
     const categories = [
-        { title: 'Hairstyles', images: [1, 2, 3, 4] },
-        { title: 'Dreadlocks', images: [1, 2, 3] },
-        { title: 'Colour Transformations', images: [1, 2] },
-        { title: 'Nails', images: [1, 2, 3, 4] },
-        { title: 'Lashes', images: [1, 2] }
+        {
+            title: 'Hairstyles & Braids',
+            images: [
+                { src: '/assets/images/hair_wavy.jpg', alt: 'Wavy hairstyle' },
+                { src: '/assets/images/braids_blonde.jpg', alt: 'Blonde braids' },
+                { src: '/assets/images/braids_cornrows.jpg', alt: 'Cornrows design' }
+            ]
+        },
+        {
+            title: 'Nail Art',
+            images: [
+                { src: '/assets/images/nails_french.jpg', alt: 'French manicure' },
+                { src: '/assets/images/nails_festive.jpg', alt: 'Festive nail art' }
+            ]
+        }
     ];
 
     container.innerHTML = `
@@ -23,7 +33,7 @@ export default async function Gallery() {
                     <div class="image-grid">
                         ${cat.images.map(img => `
                             <div class="gallery-item glass">
-                                <div class="image-placeholder"></div>
+                                <img src="${img.src}" alt="${img.alt}" class="gallery-img">
                             </div>
                         `).join('')}
                     </div>
@@ -51,8 +61,9 @@ export default async function Gallery() {
             cursor: pointer;
         }
 
-        .gallery-item:hover { transform: scale(1.03); border-color: var(--primary-gold); }
-        .image-placeholder { width: 100%; height: 100%; background: linear-gradient(45deg, #1a1a1a, #2a2a2a); }
+        .gallery-item:hover { transform: scale(1.03); border-color: var(--primary-neon); box-shadow: 0 0 20px rgba(255, 0, 255, 0.2); }
+        .gallery-img { width: 100%; height: 100%; object-fit: cover; transition: var(--transition-smooth); }
+        .gallery-item:hover .gallery-img { filter: brightness(1.1); }
     `;
 
     const styleSheet = document.createElement("style");
