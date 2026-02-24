@@ -5,7 +5,7 @@ export default async function Navbar() {
     nav.innerHTML = `
         <div class="nav-container section-container">
             <a href="/" class="logo brand-font" data-link>
-                <img src="/assets/logo.png" alt="Glow Paradise Salon Logo" id="nav-logo">
+                <img src="assets/logo.png" alt="Glow Paradise Salon Logo" id="nav-logo">
             </a>
             
             <ul class="nav-links">
