@@ -17,10 +17,13 @@ export default async function Footer() {
                         <li><a href="/policy" data-link>Salon Policy</a></li>
                     </ul>
                 </div>
-                <div class="footer-contact">
-                    <h4>Contact</h4>
-                    <p>Email: info@glowparadise.com</p>
-                    <p>Location: [Insert Area, City]</p>
+                <div class="footer-newsletter">
+                    <h4>Stay Glowy</h4>
+                    <p>Subscribe to receive salon updates and exclusive offers.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email" class="newsletter-input" required>
+                        <button type="submit" class="newsletter-btn">Subscribe</button>
+                    </form>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -54,13 +57,57 @@ export default async function Footer() {
             text-shadow: 0 0 10px var(--primary-neon);
         }
 
-        .footer-links h4, .footer-contact h4 {
+        .footer-links h4, .footer-newsletter h4 {
             color: var(--accent-neon);
             margin-bottom: 1.5rem;
             text-transform: uppercase;
             font-size: 0.9rem;
             letter-spacing: 0.15em;
             text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+        }
+
+        .footer-newsletter p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .newsletter-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem 1rem;
+            border-radius: 4px;
+            color: #fff;
+            width: 100%;
+            outline: none;
+            transition: var(--transition-smooth);
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--accent-neon);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+
+        .newsletter-btn {
+            background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
+            color: #fff;
+            border: none;
+            padding: 0.85rem 1.2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: var(--transition-smooth);
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 255, 0.4);
+            filter: brightness(1.2);
         }
 
         .footer-links ul {

@@ -86,8 +86,9 @@ export default async function Estimate() {
                         </div>
                         <div class="form-group">
                             <label for="time">Preferred Time</label>
-                            <select id="time" name="time" required>
-                                <option value="">Select time</option>
+                            <select id="time" name="time" required class="glass-select">
+                                <option value="" disabled selected>Select time</option>
+                                <option value="08:00">08:00 AM</option>
                                 <option value="09:00">09:00 AM</option>
                                 <option value="10:00">10:00 AM</option>
                                 <option value="11:00">11:00 AM</option>
@@ -96,6 +97,8 @@ export default async function Estimate() {
                                 <option value="14:00">02:00 PM</option>
                                 <option value="15:00">03:00 PM</option>
                                 <option value="16:00">04:00 PM</option>
+                                <option value="17:00">05:00 PM</option>
+                                <option value="18:00">06:00 PM</option>
                             </select>
                         </div>
                     </div>
@@ -108,14 +111,98 @@ export default async function Estimate() {
         </div>
     `;
 
-    // Handle form submission
+    // Handle form and voice recording
     setTimeout(() => {
-        const form = document.getElementById('estimate-form');
+        const form = container.querySelector('#estimate-form');
+        const voiceBtn = container.querySelector('.voice-btn');
+        let mediaRecorder;
+        let audioChunks = [];
+        let isRecording = false;
+
+        if (voiceBtn) {
+            voiceBtn.addEventListener('click', async () => {
+                if (!isRecording) {
+                    try {
+                        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        mediaRecorder = new MediaRecorder(stream);
+                        audioChunks = [];
+
+                        mediaRecorder.ondataavailable = (event) => {
+                            audioChunks.push(event.data);
+                        };
+
+                        mediaRecorder.onstop = () => {
+                            const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                            const audioUrl = URL.createObjectURL(audioBlob);
+                            voiceBtn.innerHTML = `
+                                <span class="upload-icon">✅</span>
+                                <span>Voice Note Captured</span>
+                            `;
+                            voiceBtn.classList.remove('is-recording');
+                            voiceBtn.classList.add('captured');
+                        };
+
+                        mediaRecorder.start();
+                        isRecording = true;
+                        voiceBtn.innerHTML = `
+                            <span class="upload-icon pulse">🔴</span>
+                            <span>Stop Recording</span>
+                        `;
+                        voiceBtn.classList.add('is-recording');
+                    } catch (err) {
+                        console.error('Error accessing microphone:', err);
+                        alert('Could not access microphone. Please check your browser permissions.');
+                    }
+                } else {
+                    mediaRecorder.stop();
+                    mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                    isRecording = false;
+                }
+            });
+        }
+
         if (form) {
             form.addEventListener('submit', (e) => {
                 e.preventDefault();
-                // Simulate submission
-                import('../router.js').then(m => m.navigateTo('/success'));
+
+                const formData = new FormData(form);
+                const requestData = {
+                    id: Date.now(),
+                    fullName: formData.get('fullName'),
+                    phone: formData.get('phone'),
+                    email: formData.get('email'),
+                    service: formData.get('service'),
+                    description: formData.get('description'),
+                    date: formData.get('date'),
+                    time: formData.get('time'),
+                    hasVoiceNote: voiceBtn.classList.contains('captured'),
+                    timestamp: new Date().toISOString(),
+                    status: 'new'
+                };
+
+                // Save to localStorage (Option C)
+                const existingRequests = JSON.parse(localStorage.getItem('glow_requests') || '[]');
+                existingRequests.push(requestData);
+                localStorage.setItem('glow_requests', JSON.stringify(existingRequests));
+
+                // Trigger Email Notification (Option B - mailto fallback)
+                const subject = encodeURIComponent(`New Price Estimate Request: ${requestData.fullName}`);
+                const body = encodeURIComponent(
+                    `New Request Details:\n\n` +
+                    `Client: ${requestData.fullName}\n` +
+                    `Service: ${requestData.service}\n` +
+                    `Date: ${requestData.date}\n` +
+                    `Time: ${requestData.time}\n\n` +
+                    `Description: ${requestData.description}\n\n` +
+                    `Contact: ${requestData.phone} / ${requestData.email}`
+                );
+
+                window.location.href = `mailto:glowparadisesalon@gmail.com?subject=${subject}&body=${body}`;
+
+                // Small delay to allow mailto to trigger before navigation
+                setTimeout(() => {
+                    import('../router.js').then(m => m.navigateTo('/success'));
+                }, 500);
             });
         }
     }, 0);
@@ -150,6 +237,11 @@ export default async function Estimate() {
             background: rgba(255,255,255,0.08);
         }
 
+        option {
+            background: #0f0f0f;
+            color: #fff;
+        }
+
         .upload-area {
             border: 2px dashed var(--glass-border);
             padding: 2rem;
@@ -175,6 +267,27 @@ export default async function Estimate() {
             padding: 1.5rem;
             border: 1px solid var(--glass-border);
             border-radius: 4px;
+        }
+
+        .voice-btn.is-recording {
+            border-color: #ff4d4d;
+            background: rgba(255, 77, 77, 0.05);
+        }
+
+        .voice-btn.captured {
+            border-color: #25D366;
+            background: rgba(37, 211, 102, 0.05);
+            color: #25D366;
+        }
+
+        .pulse {
+            animation: pulse-red 1.5s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
         }
 
         .upload-icon { font-size: 2rem; }

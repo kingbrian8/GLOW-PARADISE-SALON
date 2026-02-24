@@ -4,10 +4,10 @@ export default async function Success() {
 
     container.innerHTML = `
         <div class="success-content glass">
-            <span class="success-icon">✨</span>
-            <h1 class="brand-font">Thank You</h1>
-            <p>Your request has been received.</p>
-            <p class="sub-text">We will review your style and send you a personalised price estimate shortly.</p>
+            <span class="success-icon pulse">✨</span>
+            <h1 class="brand-font">Request Sent!</h1>
+            <p>Your price request has been securely delivered.</p>
+            <p class="sub-text">I have received your details on my owner dashboard and via email. I will review your style and get back to you with an estimate shortly!</p>
             <div class="actions">
                 <a href="/" class="cta-button primary" data-link>Back to Home</a>
             </div>
