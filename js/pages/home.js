@@ -26,7 +26,7 @@ export default async function Home() {
                     <a href="/about" class="cta-button secondary" data-link>Learn More</a>
                 </div>
                 <div class="preview-image glass">
-                    <img src="/assets/images/braids_blonde.jpg" alt="Featured Work" class="preview-img">
+                    <img src="/assets/images/WhatsApp Image 2026-02-23 at 20.18.01.jpeg" alt="Featured Work" class="preview-img">
                 </div>
             </div>
         </section>

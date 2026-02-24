@@ -21,7 +21,7 @@ export default async function About() {
                     </div>
                 </div>
                 <div class="about-image glass">
-                    <img src="/assets/images/hair_wavy.jpg" alt="Salon Transformation" class="about-img">
+                    <img src="/assets/images/about_owner.jpg" alt="Salon Owner" class="about-img">
                 </div>
             </div>
         </div>

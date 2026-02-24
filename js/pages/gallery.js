@@ -6,16 +6,21 @@ export default async function Gallery() {
         {
             title: 'Hairstyles & Braids',
             images: [
-                { src: '/assets/images/hair_wavy.jpg', alt: 'Wavy hairstyle' },
-                { src: '/assets/images/braids_blonde.jpg', alt: 'Blonde braids' },
-                { src: '/assets/images/braids_cornrows.jpg', alt: 'Cornrows design' }
+                { src: '/assets/images/WhatsApp Image 2026-02-23 at 20.18.01.jpeg', alt: 'Blonde curls styling' },
+                { src: '/assets/images/WhatsApp Image 2026-02-23 at 20.18.00 (1).jpeg', alt: 'Straight hair glow up' },
+                { src: '/assets/images/WhatsApp Image 2026-02-23 at 20.18.01 (1).jpeg', alt: 'Wavy hair profile' },
+                { src: '/assets/images/WhatsApp Image 2026-02-23 at 20.18.02.jpeg', alt: 'Intricate braid pattern' },
+                { src: '/assets/images/WhatsApp Image 2026-02-23 at 20.18.03.jpeg', alt: 'Long black twists' },
+                { src: '/assets/images/WhatsApp Image 2026-02-23 at 20.18.04.jpeg', alt: 'Red braids and curls' }
             ]
         },
         {
             title: 'Nail Art',
             images: [
-                { src: '/assets/images/nails_french.jpg', alt: 'French manicure' },
-                { src: '/assets/images/nails_festive.jpg', alt: 'Festive nail art' }
+                { src: '/assets/images/WhatsApp Image 2026-02-23 at 20.18.04 (1).jpeg', alt: 'Leopard print with bows' },
+                { src: '/assets/images/WhatsApp Image 2026-02-23 at 20.18.03 (1).jpeg', alt: 'Festive red holiday nails' },
+                { src: '/assets/images/WhatsApp Image 2026-02-23 at 20.18.02 (1).jpeg', alt: 'Classic French tips' },
+                { src: '/assets/images/WhatsApp Image 2026-02-23 at 20.18.02 (2).jpeg', alt: 'Vibrant pink nails' }
             ]
         }
     ];
