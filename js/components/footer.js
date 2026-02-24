@@ -37,6 +37,7 @@ export default async function Footer() {
         .footer-content {
             border-top: 1px solid var(--glass-border);
             padding: 4rem 0 2rem;
+            background: linear-gradient(to top, rgba(138, 43, 226, 0.05), transparent);
         }
 
         .footer-grid {
@@ -47,17 +48,19 @@ export default async function Footer() {
         }
 
         .footer-info h3 {
-            color: var(--primary-gold);
+            color: var(--primary-neon);
             margin-bottom: 1.5rem;
-            font-size: 1.5rem;
+            font-size: 1.8rem;
+            text-shadow: 0 0 10px var(--primary-neon);
         }
 
         .footer-links h4, .footer-contact h4 {
-            color: var(--primary-gold-light);
+            color: var(--accent-neon);
             margin-bottom: 1.5rem;
             text-transform: uppercase;
             font-size: 0.9rem;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.15em;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
         }
 
         .footer-links ul {
@@ -66,6 +69,11 @@ export default async function Footer() {
 
         .footer-links li {
             margin-bottom: 0.8rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-neon);
+            padding-left: 5px;
         }
 
         .footer-bottom {

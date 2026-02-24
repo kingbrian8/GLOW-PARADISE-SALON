@@ -4,7 +4,9 @@ export default async function Navbar() {
 
     nav.innerHTML = `
         <div class="nav-container section-container">
-            <a href="/" class="logo brand-font" data-link>Glow Paradise Salon</a>
+            <a href="/" class="logo brand-font" data-link>
+                <img src="/assets/logo.png" alt="Glow Paradise Salon Logo" id="nav-logo">
+            </a>
             
             <ul class="nav-links">
                 <li><a href="/" data-link>Home</a></li>
@@ -38,14 +40,24 @@ export default async function Navbar() {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 2rem;
+            padding: 1rem 2rem;
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-gold);
-            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+        }
+
+        #nav-logo {
+            height: 60px;
+            width: auto;
+            transition: var(--transition-smooth);
+            mix-blend-mode: screen; /* Removes black background */
+        }
+
+        .logo:hover #nav-logo {
+            transform: scale(1.05);
+            filter: drop-shadow(0 0 8px var(--primary-neon));
         }
 
         .nav-links {
@@ -61,23 +73,43 @@ export default async function Navbar() {
             color: var(--text-main);
             text-transform: uppercase;
             letter-spacing: 0.1em;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-neon);
+            transition: var(--transition-smooth);
+            box-shadow: 0 0 10px var(--primary-neon);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
         }
 
         .nav-links a:hover, .nav-links a.active {
-            color: var(--primary-gold);
+            color: var(--primary-neon);
         }
 
         .nav-cta {
-            background: var(--primary-gold);
-            color: var(--bg-dark) !important;
-            padding: 0.8rem 1.5rem;
-            border-radius: 4px;
+            background: linear-gradient(135deg, var(--primary-neon), var(--secondary-neon));
+            color: #fff !important;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
             font-weight: 700 !important;
+            box-shadow: 0 4px 15px rgba(255, 0, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .nav-cta:hover {
-            background: var(--primary-gold-light);
             transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 0, 255, 0.5);
+            filter: brightness(1.1);
         }
 
         .mobile-menu-btn {
@@ -90,8 +122,9 @@ export default async function Navbar() {
         .mobile-menu-btn span {
             width: 25px;
             height: 2px;
-            background: var(--primary-gold);
+            background: var(--primary-neon);
             transition: var(--transition-smooth);
+            box-shadow: 0 0 5px var(--primary-neon);
         }
 
         @media (max-width: 768px) {

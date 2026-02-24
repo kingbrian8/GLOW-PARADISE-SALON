@@ -1,21 +1,29 @@
 :root {
-    /* Color Palette */
-    --primary-gold: #D4AF37;
-    --primary-gold-light: #F1D27A;
-    --primary-gold-dark: #A67C00;
-    --bg-dark: #0A0A0A;
-    --bg-card: #141414;
-    --text-main: #F5F5F5;
-    --text-muted: #A0A0A0;
-    --glass-bg: rgba(20, 20, 20, 0.85);
-    --glass-border: rgba(212, 175, 55, 0.2);
-    
+    /* Neon Color Palette (Derived from Logo) */
+    --primary-neon: #ff00ff;
+    /* Vibrant Pink */
+    --secondary-neon: #8a2be2;
+    /* Blue Violet / Purple */
+    --accent-neon: #00ffff;
+    /* Electric Blue */
+    --glow-orange: #ff4500;
+    /* Neon Orange/Red */
+
+    --bg-dark: #050505;
+    --bg-card: #0f0f0f;
+    --text-main: #ffffff;
+    --text-muted: #b0b0b0;
+
+    --glass-bg: rgba(15, 15, 15, 0.7);
+    --glass-border: rgba(255, 0, 255, 0.2);
+
     /* Typography */
     --font-heading: 'Outfit', sans-serif;
     --font-body: 'Inter', sans-serif;
-    
-    /* Transitions */
+
+    /* Transitions & Glows */
     --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --neon-glow: 0 0 10px rgba(255, 0, 255, 0.5), 0 0 20px rgba(138, 43, 226, 0.3);
 }
 
 * {
@@ -32,7 +40,11 @@ body {
     overflow-x: hidden;
 }
 
-h1, h2, h3, h4, .brand-font {
+h1,
+h2,
+h3,
+h4,
+.brand-font {
     font-family: var(--font-heading);
     letter-spacing: 0.02em;
 }
@@ -43,7 +55,8 @@ a {
     transition: var(--transition-smooth);
 }
 
-button, .cta-button {
+button,
+.cta-button {
     cursor: pointer;
     border: none;
     outline: none;
@@ -60,8 +73,15 @@ button, .cta-button {
 
 /* Animations */
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .fade-in {
@@ -96,15 +116,21 @@ button, .cta-button {
 .loader {
     width: 48px;
     height: 48px;
-    border: 3px solid var(--primary-gold);
+    border: 3px solid var(--primary-neon);
     border-bottom-color: transparent;
     border-radius: 50%;
     display: inline-block;
     box-sizing: border-box;
     animation: rotation 1s linear infinite;
+    box-shadow: var(--neon-glow);
 }
 
 @keyframes rotation {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
